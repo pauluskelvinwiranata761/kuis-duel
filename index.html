@@ -133,12 +133,38 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
       <label>Jenis kuis</label>
       <select id="sMode">
         <option value="campur" selected>Campuran (serba-serbi)</option>
-        <option value="umum">Pengetahuan umum</option>
-        <option value="ilmu">Ilmu pengetahuan / sains</option>
-        <option value="tebak">Tebak-tebakan</option>
-        <option value="teka">Teka-teki logika</option>
-        <option value="mat">Hitung cepat</option>
-        <option value="bahasa">Bahasa Indonesia</option>
+        <optgroup label="Pengetahuan">
+          <option value="umum">Pengetahuan umum</option>
+          <option value="indo">Indonesia (budaya, daerah, tokoh)</option>
+          <option value="geo">Geografi &amp; dunia</option>
+          <option value="sejarah">Sejarah</option>
+          <option value="ekonomi">Ekonomi &amp; bisnis</option>
+        </optgroup>
+        <optgroup label="Sains &amp; alam">
+          <option value="ilmu">Ilmu pengetahuan / sains</option>
+          <option value="tubuh">Kesehatan &amp; tubuh manusia</option>
+          <option value="hewan">Hewan &amp; tumbuhan</option>
+          <option value="tekno">Teknologi &amp; internet</option>
+        </optgroup>
+        <optgroup label="Bahasa">
+          <option value="bahasa">Bahasa Indonesia</option>
+          <option value="inggris">Bahasa Inggris</option>
+          <option value="sastra">Peribahasa &amp; sastra</option>
+        </optgroup>
+        <optgroup label="Seru &amp; hiburan">
+          <option value="tebak">Tebak-tebakan</option>
+          <option value="emoji">Tebak emoji</option>
+          <option value="hiburan">Film, musik &amp; budaya pop</option>
+          <option value="olahraga">Olahraga</option>
+          <option value="kuliner">Makanan &amp; kuliner</option>
+          <option value="game">Game &amp; permainan</option>
+        </optgroup>
+        <optgroup label="Otak-atik">
+          <option value="teka">Teka-teki logika</option>
+          <option value="mat">Hitung cepat</option>
+          <option value="pola">Pola &amp; deret</option>
+          <option value="anagram">Susun huruf (anagram)</option>
+        </optgroup>
       </select>
       <label>Topik (opsional)</label>
       <input id="sTopic" maxlength="60" placeholder="Kosongkan, AI akan memilih sendiri">
@@ -146,7 +172,7 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
         <div><label>Tingkat</label>
           <select id="sDiff"><option>Mudah</option><option selected>Sedang</option><option>Sulit</option></select></div>
         <div><label>Jumlah soal</label>
-          <select id="sCount"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></div>
+          <select id="sCount"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>25</option><option>30</option><option>40</option><option>50</option></select></div>
       </div>
       <label>Waktu per soal</label>
       <select id="sTime"><option value="10">10 detik</option><option value="15" selected>15 detik</option><option value="20">20 detik</option><option value="30">30 detik</option></select>
@@ -398,7 +424,11 @@ function readSettings(){
 
 function sendLobby(){if(G.role==='host'&&G.link)send({t:'lobby',hostName:G.name,S:G.S})}
 
-const MODE_NAMES={campur:'Campuran',umum:'Pengetahuan umum',ilmu:'Ilmu pengetahuan',tebak:'Tebak-tebakan',teka:'Teka-teki logika',mat:'Hitung cepat',bahasa:'Bahasa Indonesia'};
+const MODE_NAMES={campur:'Campuran',umum:'Pengetahuan umum',indo:'Indonesia',geo:'Geografi & dunia',sejarah:'Sejarah',ekonomi:'Ekonomi & bisnis',
+  ilmu:'Ilmu pengetahuan',tubuh:'Kesehatan & tubuh manusia',hewan:'Hewan & tumbuhan',tekno:'Teknologi & internet',
+  bahasa:'Bahasa Indonesia',inggris:'Bahasa Inggris',sastra:'Peribahasa & sastra',
+  tebak:'Tebak-tebakan',emoji:'Tebak emoji',hiburan:'Film, musik & budaya pop',olahraga:'Olahraga',kuliner:'Makanan & kuliner',game:'Game & permainan',
+  teka:'Teka-teki logika',mat:'Hitung cepat',pola:'Pola & deret',anagram:'Susun huruf'};
 function modeLabel(m){return MODE_NAMES[m]||'Campuran'}
 
 function renderLobby(){
@@ -450,7 +480,23 @@ const KINDS={
   tebak:'tebak-tebakan khas Indonesia yang cerdik dan menghibur, punya satu jawaban pasti, sopan, dan tidak mengandung SARA',
   teka:'teka-teki logika, pola, dan penalaran yang punya SATU jawaban pasti dan adil',
   mat:'hitung cepat dan logika angka (bisa dijawab tanpa kalkulator, tanpa pecahan rumit)',
-  bahasa:'bahasa Indonesia (kosakata, sinonim, antonim, peribahasa, ejaan, arti kata)'
+  bahasa:'bahasa Indonesia (kosakata, sinonim, antonim, ejaan, imbuhan, arti kata)',
+  indo:'seputar Indonesia (budaya, adat, daerah, provinsi, makanan khas, tokoh, pahlawan, tempat wisata)',
+  geo:'geografi dan dunia (negara, ibu kota, benua, sungai, gunung, bendera, iklim)',
+  sejarah:'sejarah Indonesia dan dunia (peristiwa, tokoh, tahun, kerajaan, perang, penemuan)',
+  ekonomi:'ekonomi dan bisnis dasar (keuangan, perdagangan, mata uang, perusahaan terkenal, istilah ekonomi)',
+  tubuh:'kesehatan dan tubuh manusia (organ, gizi, penyakit umum, pola hidup sehat, pertolongan pertama dasar)',
+  hewan:'hewan dan tumbuhan (klasifikasi, habitat, perilaku, fakta unik, ekosistem)',
+  tekno:'teknologi dan internet (komputer, jaringan, pemrograman dasar, perangkat, istilah digital, sejarah teknologi)',
+  inggris:'bahasa Inggris tingkat dasar sampai menengah (kosakata, arti kata, tenses, preposisi, idiom umum); soal boleh memakai bahasa Inggris, penjelasan dalam Bahasa Indonesia',
+  sastra:'peribahasa, ungkapan, majas, pantun, dan sastra Indonesia (pengarang, karya, makna)',
+  emoji:'tebak emoji: rangkaian emoji yang menggambarkan satu kata, peribahasa, benda, tempat, atau ungkapan umum; tulis soal seperti "Emoji 🐜 + 🍬 menggambarkan…"; jawaban harus pasti dan tidak ambigu',
+  hiburan:'film, musik, dan budaya pop (sejarah film, alat musik, genre, penghargaan, tokoh umum); jangan mengutip lirik lagu atau dialog film',
+  olahraga:'olahraga (aturan, atlet terkenal, turnamen besar, rekor, alat dan lapangan)',
+  kuliner:'makanan dan kuliner (masakan khas daerah, bahan, teknik memasak, minuman, makanan dunia)',
+  game:'permainan dan game (catur, permainan tradisional, papan permainan, sejarah video game, aturan permainan umum)',
+  pola:'pola dan deret (deret angka, deret huruf, pola gambar yang dideskripsikan dengan kata) yang punya satu jawaban pasti',
+  anagram:'susun huruf: huruf acak ditulis dengan huruf kapital dipisah spasi, pemain menebak kata Indonesia yang bermakna (beri petunjuk kategori di soal); pilihan jawaban berupa kata yang nyata'
 };
 const TAGS=['ilmu','ilmu','umum','ilmu','teka','teka','tebak','ilmu','teka','ilmu'];
 const BANK=FALLBACK.map((x,i)=>Object.assign({m:TAGS[i]},x)).concat([
@@ -465,7 +511,37 @@ const BANK=FALLBACK.map((x,i)=>Object.assign({m:TAGS[i]},x)).concat([
  {m:'bahasa',q:'Peribahasa "air beriak tanda tak dalam" bermakna…',opts:['Orang yang banyak bicara biasanya kurang berilmu','Sungai yang sangat dalam','Hujan deras pertanda banjir','Orang kaya yang dermawan'],a:0,expl:'Orang yang banyak bicara sering kali dangkal ilmunya.'},
  {m:'umum',q:'Ibu kota Australia adalah…',opts:['Sydney','Melbourne','Canberra','Perth'],a:2,expl:'Canberra adalah ibu kota Australia, bukan Sydney.'},
  {m:'umum',q:'Mata uang resmi Jepang adalah…',opts:['Won','Yuan','Yen','Baht'],a:2,expl:'Yen adalah mata uang Jepang.'},
- {m:'umum',q:'Candi Borobudur terletak di kabupaten…',opts:['Magelang','Sleman','Klaten','Boyolali'],a:0,expl:'Borobudur berada di Magelang, Jawa Tengah.'}
+ {m:'umum',q:'Candi Borobudur terletak di kabupaten…',opts:['Magelang','Sleman','Klaten','Boyolali'],a:0,expl:'Borobudur berada di Magelang, Jawa Tengah.'},
+ {m:'geo',q:'Sungai terpanjang di Indonesia adalah…',opts:['Kapuas','Mahakam','Musi','Barito'],a:0,expl:'Sungai Kapuas di Kalimantan Barat panjangnya sekitar 1.143 km.'},
+ {m:'geo',q:'Benua terluas di dunia adalah…',opts:['Afrika','Asia','Amerika Utara','Eropa'],a:1,expl:'Asia adalah benua terluas sekaligus terpadat.'},
+ {m:'sejarah',q:'Sumpah Pemuda diikrarkan pada tahun…',opts:['1908','1928','1945','1966'],a:1,expl:'Sumpah Pemuda diikrarkan pada 28 Oktober 1928.'},
+ {m:'sejarah',q:'Presiden pertama Republik Indonesia adalah…',opts:['Soeharto','Moh. Hatta','Soekarno','B.J. Habibie'],a:2,expl:'Soekarno menjabat presiden pertama setelah proklamasi 1945.'},
+ {m:'tekno',q:'Singkatan URL adalah…',opts:['Universal Resource Link','Uniform Resource Locator','United Router Line','User Reference Label'],a:1,expl:'URL adalah alamat sumber daya di internet.'},
+ {m:'tekno',q:'Bahasa yang dipakai untuk mengatur tampilan halaman web adalah…',opts:['CSS','SQL','PHP','Bash'],a:0,expl:'CSS mengatur warna, tata letak, dan font pada halaman web.'},
+ {m:'olahraga',q:'Jumlah pemain inti satu tim sepak bola di lapangan adalah…',opts:['9','10','11','12'],a:2,expl:'Satu tim bermain dengan 11 pemain, termasuk kiper.'},
+ {m:'olahraga',q:'Olimpiade modern pertama diadakan di kota…',opts:['Paris','Athena','London','Roma'],a:1,expl:'Olimpiade modern pertama digelar di Athena pada 1896.'},
+ {m:'kuliner',q:'Rendang berasal dari daerah…',opts:['Jawa Tengah','Sumatera Barat','Bali','Sulawesi Selatan'],a:1,expl:'Rendang adalah masakan khas Minangkabau, Sumatera Barat.'},
+ {m:'kuliner',q:'Bahan utama pembuatan tempe adalah…',opts:['Kacang tanah','Kedelai','Jagung','Singkong'],a:1,expl:'Tempe dibuat dari kedelai yang difermentasi.'},
+ {m:'hewan',q:'Hewan darat tercepat di dunia adalah…',opts:['Singa','Cheetah','Kuda','Macan tutul'],a:1,expl:'Cheetah bisa berlari lebih dari 100 km/jam dalam jarak pendek.'},
+ {m:'hewan',q:'Mamalia terbesar di dunia adalah…',opts:['Gajah afrika','Hiu paus','Paus biru','Jerapah'],a:2,expl:'Paus biru adalah hewan terbesar yang pernah diketahui hidup di Bumi.'},
+ {m:'inggris',q:'Arti kata "library" adalah…',opts:['Toko buku','Perpustakaan','Laboratorium','Kantin'],a:1,expl:'Library berarti perpustakaan.'},
+ {m:'inggris',q:'Bentuk lampau (past tense) dari "go" adalah…',opts:['Goed','Gone','Went','Going'],a:2,expl:'Go berubah menjadi went pada past tense.'},
+ {m:'emoji',q:'Emoji 🐜 + 🍬 menggambarkan peribahasa…',opts:['Ada gula ada semut','Air susu dibalas air tuba','Sedia payung sebelum hujan','Berakit-rakit ke hulu'],a:0,expl:'Gula mengundang semut: ada kemudahan, banyak yang datang.'},
+ {m:'anagram',q:'Susun huruf "S U R K I" menjadi nama perabot…',opts:['Kursi','Meja','Lemari','Rak'],a:0,expl:'S-U-R-K-I disusun menjadi KURSI.'},
+ {m:'pola',q:'Lanjutkan deret: 2, 4, 8, 16, …',opts:['24','30','32','64'],a:2,expl:'Setiap angka dikali 2, sehingga setelah 16 adalah 32.'},
+ {m:'pola',q:'Lanjutkan deret: 1, 1, 2, 3, 5, 8, …',opts:['11','12','13','14'],a:2,expl:'Ini deret Fibonacci: 5 + 8 = 13.'},
+ {m:'tubuh',q:'Organ yang memompa darah ke seluruh tubuh adalah…',opts:['Paru-paru','Jantung','Hati','Ginjal'],a:1,expl:'Jantung memompa darah melalui pembuluh darah.'},
+ {m:'tubuh',q:'Jumlah tulang pada tubuh manusia dewasa sekitar…',opts:['106','156','206','306'],a:2,expl:'Orang dewasa memiliki 206 tulang.'},
+ {m:'ekonomi',q:'Lembaga yang berwenang menerbitkan uang rupiah adalah…',opts:['OJK','Bank Indonesia','Kementerian Keuangan','BPK'],a:1,expl:'Bank Indonesia adalah bank sentral yang mengeluarkan rupiah.'},
+ {m:'ekonomi',q:'Dalam bahasa Indonesia, GDP disebut…',opts:['PDB','APBN','UMR','IHSG'],a:0,expl:'GDP adalah Produk Domestik Bruto (PDB).'},
+ {m:'indo',q:'Tari Kecak berasal dari pulau…',opts:['Jawa','Sumatera','Bali','Sulawesi'],a:2,expl:'Tari Kecak adalah seni pertunjukan khas Bali.'},
+ {m:'indo',q:'Danau vulkanik terbesar di Indonesia adalah…',opts:['Danau Toba','Danau Singkarak','Danau Poso','Danau Maninjau'],a:0,expl:'Danau Toba di Sumatera Utara terbentuk dari letusan supervulkan.'},
+ {m:'sastra',q:'Peribahasa "sedia payung sebelum hujan" bermakna…',opts:['Berjaga-jaga sebelum terjadi hal buruk','Hujan membawa berkah','Jangan lupa membawa oleh-oleh','Pandai menyimpan uang'],a:0,expl:'Artinya bersiap lebih dulu sebelum kesulitan datang.'},
+ {m:'sastra',q:'Penulis novel "Laskar Pelangi" adalah…',opts:['Habiburrahman El Shirazy','Andrea Hirata','Tere Liye','Pramoedya Ananta Toer'],a:1,expl:'Laskar Pelangi ditulis oleh Andrea Hirata.'},
+ {m:'hiburan',q:'Alat musik bambu khas Jawa Barat yang digoyang untuk menghasilkan bunyi adalah…',opts:['Sasando','Angklung','Kolintang','Tifa'],a:1,expl:'Angklung diakui UNESCO sebagai warisan budaya dunia.'},
+ {m:'hiburan',q:'Seni melipat kertas dari Jepang disebut…',opts:['Ikebana','Origami','Bonsai','Kirigami'],a:1,expl:'Origami berarti melipat kertas.'},
+ {m:'game',q:'Dalam catur, bidak yang bergerak membentuk huruf L adalah…',opts:['Kuda','Benteng','Gajah','Pion'],a:0,expl:'Kuda bergerak dua petak lurus lalu satu petak menyamping.'},
+ {m:'game',q:'Jumlah petak pada papan catur adalah…',opts:['36','49','64','81'],a:2,expl:'Papan catur berukuran 8 × 8 = 64 petak.'}
 ]);
 
 async function generateQuestions(S){
@@ -476,11 +552,23 @@ async function generateQuestions(S){
     return shuffle(pool.slice()).slice(0,Math.min(S.count,pool.length));
   }
   const model=$('#sModel').value.trim()||'gemini-2.5-flash';
+  // soal banyak dipecah per 15 supaya hasil AI stabil, lalu digabung dan dibuang yang kembar
+  const per=15,batches=Math.ceil(S.count/per);
+  const sizes=Array.from({length:batches},(_,i)=>Math.min(per,S.count-i*per));
+  const parts=await Promise.allSettled(sizes.map((n,i)=>geminiBatch(S,n,key,model,i,batches)));
+  const ok=parts.filter(p=>p.status==='fulfilled').flatMap(p=>p.value);
+  if(!ok.length){const bad=parts.find(p=>p.status==='rejected');throw bad?bad.reason:new Error('AI tidak menghasilkan soal yang valid')}
+  const seen=new Set(),out=[];
+  ok.forEach(x=>{const k=String(x.q).trim().toLowerCase();if(!seen.has(k)){seen.add(k);out.push(x)}});
+  return shuffle(out).slice(0,S.count);
+}
+
+async function geminiBatch(S,count,key,model,bi,bt){
   const kind=KINDS[S.mode]||KINDS.campur;
-  const prompt=`Buatkan ${S.count} soal pilihan ganda dalam Bahasa Indonesia.
+  const prompt=`Buatkan ${count} soal pilihan ganda dalam Bahasa Indonesia.
 Jenis: ${kind}.
 Topik: ${S.topic||'bebas, pilih sendiri topik yang beragam dan menarik'}.
-Tingkat kesulitan: ${S.diff}.
+Tingkat kesulitan: ${S.diff}.${bt>1?'\nIni bagian '+(bi+1)+' dari '+bt+'. Pilih subtopik yang berbeda-beda dan hindari soal yang terlalu umum agar tidak mirip dengan bagian lain.':''}
 Aturan: setiap soal punya tepat 4 pilihan, hanya 1 benar, pilihan pengecoh masuk akal, soal tidak boleh berulang, singkat dan jelas. Sertakan penjelasan singkat (maks 2 kalimat) mengapa jawabannya benar.
 Balas HANYA dengan JSON array valid, tanpa teks lain, dengan format:
 [{"q":"pertanyaan","opts":["A","B","C","D"],"a":0,"expl":"penjelasan"}]
@@ -500,7 +588,7 @@ Balas HANYA dengan JSON array valid, tanpa teks lain, dengan format:
   try{arr=JSON.parse(txt)}catch(e){const m=txt.match(/\[[\s\S]*\]/);if(!m)throw new Error('Format jawaban AI tidak valid');arr=JSON.parse(m[0])}
   arr=arr.filter(x=>x&&x.q&&Array.isArray(x.opts)&&x.opts.length===4&&Number.isInteger(x.a)&&x.a>=0&&x.a<4);
   if(!arr.length)throw new Error('AI tidak menghasilkan soal yang valid');
-  return arr.slice(0,S.count);
+  return arr.slice(0,count);
 }
 
 /* ---------- GAME FLOW (host otoritatif) ---------- */
